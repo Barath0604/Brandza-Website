@@ -14,4 +14,4 @@ Open `index.html` in a browser. The site has separate Home, Services, Projects, 
 4. Review the service descriptions and remove anything that does not match the actual services offered.
 5. The logo image was supplied with a black background. It is displayed on dark backgrounds to preserve its appearance.
 
-The page loads fonts and portfolio imagery from Google Fonts and Unsplash. Those assets require an internet connection. For fully self-contained hosting, download licensed image and font assets and update their references.
+The website uses original illustrative service concept visuals in `assets/`, existing Unsplash commercial interior references, and Google Fonts. Upload the assets folder alongside the HTML, CSS, JavaScript and logo. Concept and reference imagery must not be presented as completed Brandza client work.
