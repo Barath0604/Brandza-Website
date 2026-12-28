@@ -9,8 +9,8 @@ Open `index.html` in a browser. The site has separate Home, Services, Projects, 
 ## Before publishing
 
 1. Replace the illustrative stock photos with Brandza's own project photography. Every portfolio photo is labeled **Concept visual** and the portfolio has an explanatory note so it is not presented as completed client work.
-2. Replace `hello@brandza.in` in `index.html` and `contact.html` with the business's real email address. Contact actions open the visitor's email app; no backend is needed.
-3. Add the operating city, phone/WhatsApp number, social links, and verified client testimonials if desired.
+2. Brandza contact information: `hello@brandza.in` and `+91 75501 90327`. Email actions open the visitor's email app and phone links open the device dialler; no backend is needed.
+3. Add the operating city, social links, and verified client testimonials if desired.
 4. Review the service descriptions and remove anything that does not match the actual services offered.
 5. The logo image was supplied with a black background. It is displayed on dark backgrounds to preserve its appearance.
 
