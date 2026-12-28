@@ -4,14 +4,14 @@ A responsive, multi-page static website ready to host on any web server or stati
 
 ## Preview locally
 
-Open `index.html` in a browser. The site has separate Home, Services, Projects, About, and Contact pages. For hosting, upload every `.html` file, `styles.css`, `script.js`, and `brandza-logo.png` together, preserving the filenames.
+Open `index.html` in a browser. The site has separate Home, Services, Projects, Concept Studies, About, and Contact pages. For hosting, upload every `.html` file, `styles.css`, `script.js`, and `brandza-logo.png` together, preserving the filenames.
 
 ## Before publishing
 
 1. Replace the illustrative stock photos with Brandza's own project photography. Every portfolio photo is labeled **Concept visual** and the portfolio has an explanatory note so it is not presented as completed client work.
-2. Replace `hello@brandza.in` in `index.html` and `contact.html` with the business's real email address. Contact actions open the visitor's email app; no backend is needed.
-3. Add the operating city, phone/WhatsApp number, social links, and verified client testimonials if desired.
+2. Brandza contact information: `hello@brandza.in` and `+91 75501 90327`. Netlify Forms handles the project-enquiry HTML form when detection is enabled; the form offers a transparent email fallback when detection is unavailable. Configure verified form submission notifications in Netlify. Phone links open the device dialler.
+3. Add verified client testimonials and confirmed social links when available. Concept layouts and dimensions are illustrative, not fabrication drawings.
 4. Review the service descriptions and remove anything that does not match the actual services offered.
 5. The logo image was supplied with a black background. It is displayed on dark backgrounds to preserve its appearance.
 
-The page loads fonts and portfolio imagery from Google Fonts and Unsplash. Those assets require an internet connection. For fully self-contained hosting, download licensed image and font assets and update their references.
+The website uses original illustrative service concept visuals in `assets/`, and Google Fonts. Upload the assets folder alongside the HTML, CSS, JavaScript and logo. Concept and reference imagery must not be presented as completed Brandza client work.
