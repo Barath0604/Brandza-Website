@@ -10,3 +10,26 @@
 
 /* Contact number */
 .home-phone{margin-top:16px;font-weight:700}.home-phone a,.footer-phone{color:inherit;text-decoration:underline;text-underline-offset:3px}.footer-phone{white-space:nowrap;display:inline-block;margin-top:5px;font-size:11px;color:#f4f1ea}.contact-phone{margin-top:14px}.contact-phone:hover,.home-phone a:hover,.footer-phone:hover{text-decoration:none}.site-footer{flex-wrap:wrap;gap:15px}@media(max-width:600px){.footer-phone{font-size:10px}.site-footer>span:last-child{white-space:normal}}
+
+/* Conversion, credibility and concept case studies */
+.hero .hero-business-title{font-size:clamp(36px,4.6vw,70px);line-height:1.04;letter-spacing:-.06em}
+.hero-visual>img{filter:saturate(.93)}
+.section-orange{background:var(--orange);color:var(--ink)}
+.mini-cta h2 em{color:#29200e;text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}
+.footer-email,.footer-phone{color:#f2f0eb;font-size:11px;line-height:1.8}
+.footer-email{text-decoration:underline;text-underline-offset:3px}
+.founder{padding:55px 10.2vw 75px;border-top:1px solid var(--line)}
+.founder-grid{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:8vw;margin-top:32px}
+.founder h2{font:600 clamp(36px,5vw,65px)/1.05 var(--display);letter-spacing:-.06em;margin:0}
+.founder-role{font-size:15px;font-weight:600;color:#625e53}.founder-grid p{line-height:1.75;font-size:15px}
+.concept-more,.secondary-study{display:inline-flex;margin-top:24px}
+.enquiry-form label{font-size:13px}.enquiry-form input,.enquiry-form textarea,.enquiry-form select{font-size:16px}.form-note,.form-status{font-size:12px;line-height:1.6}.form-status.success{color:#29603b;font-weight:700}.enquiry-form .button[disabled]{opacity:.6;cursor:wait}
+.concept-study-list{padding:60px 10.2vw 90px}
+.concept-nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:56px}.concept-nav a{border:1px solid #aaa69d;padding:10px 13px;font-size:13px;font-weight:600}.concept-nav a:hover,.concept-nav a:focus{background:var(--orange);color:var(--ink)}
+.concept-study{scroll-margin-top:20px;padding:45px 0;border-top:1px solid var(--line)}
+.concept-study h2{font:600 clamp(32px,5vw,60px)/1.05 var(--display);letter-spacing:-.06em;margin:8px 0 12px}.concept-study .lead{color:#5e5b54;font-size:16px;line-height:1.65;max-width:720px}
+.study-visual{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;margin:25px 0}.study-visual img{width:100%;aspect-ratio:3/2;object-fit:cover}.study-visual figure{margin:0;background:#e7e3dc;padding:12px}.study-visual svg{width:100%;height:auto;display:block}.study-visual figcaption{font-size:12px;margin-top:7px;color:#57554f}
+.study-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.study-fact{padding:16px;background:#e7e4dd}.study-fact strong{font-size:11px;letter-spacing:.09em;text-transform:uppercase;display:block;margin-bottom:8px}.study-fact p{margin:0;font-size:14px;line-height:1.55}.study-cta{margin-top:22px}
+.concept-caution{font-size:12px;line-height:1.6;color:#605c54;margin-top:12px}.concept-study .button{margin-top:12px}
+@media(max-width:850px){.hero .hero-business-title{font-size:clamp(34px,5.4vw,52px)}.concept-study-list,.founder{padding-left:7vw;padding-right:7vw}.study-visual{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.hero .hero-business-title{font-size:clamp(40px,10vw,56px)}.hero{min-height:0;padding-top:105px}.hero-visual{height:auto;aspect-ratio:4/3}.hero-visual>img{height:100%}.hero-copy{padding-bottom:6px}.founder-grid,.study-visual,.study-facts{grid-template-columns:1fr}.concept-study-list{padding:45px 6vw 75px}.study-visual{gap:12px}.concept-nav{margin-bottom:25px}.study-facts{gap:8px}.founder{padding:44px 6vw}.footer-email,.footer-phone{font-size:10px}}
