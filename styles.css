@@ -33,3 +33,7 @@
 .concept-caution{font-size:12px;line-height:1.6;color:#605c54;margin-top:12px}.concept-study .button{margin-top:12px}
 @media(max-width:850px){.hero .hero-business-title{font-size:clamp(34px,5.4vw,52px)}.concept-study-list,.founder{padding-left:7vw;padding-right:7vw}.study-visual{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.hero .hero-business-title{font-size:clamp(40px,10vw,56px)}.hero{min-height:0;padding-top:105px}.hero-visual{height:auto;aspect-ratio:4/3}.hero-visual>img{height:100%}.hero-copy{padding-bottom:6px}.founder-grid,.study-visual,.study-facts{grid-template-columns:1fr}.concept-study-list{padding:45px 6vw 75px}.study-visual{gap:12px}.concept-nav{margin-bottom:25px}.study-facts{gap:8px}.founder{padding:44px 6vw}.footer-email,.footer-phone{font-size:10px}}
+
+/* Dedicated concept-study navigation */
+@media(min-width:621px) and (max-width:1050px){.site-nav{gap:12px;font-size:10px}.nav-cta{padding:12px 13px}.nav-cta span{margin-left:6px}.brand{width:145px}}
+.study-link{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}.study-link:hover{color:#815200}
