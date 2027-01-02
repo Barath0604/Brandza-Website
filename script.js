@@ -22,3 +22,69 @@ if(enquiryForm){
     finally{button.disabled=false;}
   });
 }
+
+// Keep a direct wa.me link when JavaScript or native popovers are unavailable.
+function enhanceWhatsApp(link) {
+  if (!link || !('popoverTargetElement' in HTMLButtonElement.prototype)) return;
+
+  const panel = document.createElement('div');
+  panel.id = 'whatsapp-chat';
+  panel.className = 'wa-chat';
+  panel.popover = 'auto';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', 'Chat with Brandza on WhatsApp');
+  panel.innerHTML = `
+    <div class="wa-bar">
+      <strong>WhatsApp</strong>
+      <button type="button" popovertarget="whatsapp-chat" popovertargetaction="hide"
+              aria-label="Close WhatsApp panel" autofocus>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="wa-conversation">
+      <div class="wa-line">
+        <span class="wa-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p>Hi, welcome to <strong>Brandza!</strong></p>
+      </div>
+      <div class="wa-line">
+        <span class="wa-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p>Have a project in mind? Tell us about it on WhatsApp.</p>
+      </div>
+    </div>
+    <a class="wa-send" target="_blank" rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp with Brandza at +91 93608 04905 (opens in a new tab)">
+      WhatsApp
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="wa-plane" pathLength="1" d="M15 16H7L3 4l26 12L3 28l2.4-7.2"/>
+        <path class="wa-bubble" pathLength="1" d="M27.8 21A13 13 0 0 1 10 27.5L3 29l1.7-7.1A13 13 0 1 1 29 16"/>
+      </svg>
+      <span class="wa-qr" aria-hidden="true">
+        <span><strong>Chat with Brandza</strong>Scan with your phone or click WhatsApp below.</span>
+        <img src="assets/brandza-whatsapp.svg" alt="" width="185" height="185">
+      </span>
+    </a>`;
+
+  const icon = link.querySelector('svg');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'whatsapp-float';
+  button.setAttribute('aria-label', 'Open WhatsApp chat with Brandza');
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.popoverTargetElement = panel;
+  button.append(icon.cloneNode(true));
+  panel.querySelector('.wa-bar').prepend(icon.cloneNode(true));
+  const chat = panel.querySelector('.wa-send');
+  chat.href = link.href;
+
+  // The new chat button opens under the pointer. Wait for a deliberate
+  // hover so the QR card doesn't cover the greeting as soon as it opens.
+  panel.addEventListener('beforetoggle', () => chat.classList.remove('wa-scan'));
+  chat.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse') chat.classList.add('wa-scan');
+  });
+  chat.addEventListener('pointerleave', () => chat.classList.remove('wa-scan'));
+  link.replaceWith(button, panel);
+}
+enhanceWhatsApp(document.querySelector('.whatsapp-float'));

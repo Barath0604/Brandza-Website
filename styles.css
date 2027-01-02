@@ -36,13 +36,224 @@
 @media(min-width:621px) and (max-width:1050px){.site-nav{gap:12px;font-size:10px}.nav-cta{padding:12px 13px}.nav-cta span{margin-left:6px}.brand{width:145px}}
 .study-link{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}.study-link:hover{color:#815200}
 
-/* Persistent WhatsApp enquiry shortcut */
-.whatsapp-float{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:9;display:grid;place-items:center;width:58px;height:58px;border:2px solid #fff;border-radius:50%;background:#0b813a;color:#fff;box-shadow:0 4px 20px #0004;transition:background .2s,transform .2s}
-.whatsapp-float:hover{background:#076c30;transform:translateY(-2px)}
-.whatsapp-float:focus-visible{outline:3px solid #ff9f00;outline-offset:3px}
-.whatsapp-float svg{display:block;width:32px;height:32px}
-@media(max-width:620px){.whatsapp-float{width:54px;height:54px;right:max(14px,env(safe-area-inset-right));bottom:calc(68px + env(safe-area-inset-bottom,0px))}.whatsapp-float svg{width:30px;height:30px}}
-@media(prefers-reduced-motion:reduce){.whatsapp-float{transition:none}.whatsapp-float:hover{transform:none}}
+/* WhatsApp launcher, native light-dismiss panel and QR preview */
+.whatsapp-float, .wa-chat {
+  --wa-right: max(22px, env(safe-area-inset-right));
+  --wa-bottom: max(22px, env(safe-area-inset-bottom));
+  --wa-green: #25d366;
+  --wa-ink: #063c30;
+  position: fixed;
+  inset: auto var(--wa-right) var(--wa-bottom) auto;
+  z-index: 9;
+  margin: 0;
+  padding: 0;
+  font: 500 15px/1.45 var(--sans);
+  box-shadow: 0 7px 28px #001c192b, 0 1px 6px #001c1926;
+}
+.whatsapp-float {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  background: var(--wa-green);
+  color: #fff;
+  cursor: pointer;
+  border: 0;
+  border-radius: 50%;
+  transition: background-color .7s;
+}
+.whatsapp-float svg { display: block; width: 42px; height: 42px; }
+.whatsapp-float:is(:hover, :focus-visible) { background-color: #11877c; }
+.whatsapp-float:focus-visible, .wa-chat :focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+.whatsapp-float:has(+ :popover-open) { opacity: 0; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 621px) {
+  button.whatsapp-float::before, button.whatsapp-float::after {
+    position: absolute;
+    right: calc(100% + 15px);
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(8px);
+    transition: transform .2s, opacity .2s;
+  }
+  button.whatsapp-float::before {
+    content: "Scan QR code or chat on WhatsApp";
+    white-space: nowrap;
+    border-radius: 24px;
+    padding: 8px 15px;
+    box-shadow: 0 2px 12px #0003;
+    color: #283b35;
+  }
+  button.whatsapp-float::after {
+    content: "";
+    width: 9px;
+    height: 16px;
+    right: calc(100% + 7px);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  button.whatsapp-float:is(:hover,:focus-visible)::before,
+  button.whatsapp-float:is(:hover,:focus-visible)::after { opacity: 1; transform: none; }
+}
+.wa-chat {
+  width: min(398px, 100vw - var(--wa-right) - 12px);
+  max-height: calc(100vh - var(--wa-bottom) - 12px);
+  max-height: calc(100dvh - var(--wa-bottom) - max(12px, env(safe-area-inset-top)));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 30px;
+  background: #f2fbf7;
+  color: #253b34;
+  transform-origin: right bottom;
+}
+.wa-bar, .wa-send {
+  display: flex;
+  align-items: center;
+  background: var(--wa-green);
+  color: var(--wa-ink);
+  font-weight: 700;
+}
+.wa-bar { padding: 13px 18px; gap: 6px; font-size: 19px; letter-spacing: -.03em; }
+.wa-bar > svg { width: 34px; height: 34px; }
+.wa-bar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #096a3b;
+  color: white;
+  cursor: pointer;
+}
+.wa-bar button:hover { background: var(--wa-ink); }
+.wa-conversation { display: grid; gap: 14px; padding: 24px 24px 22px; }
+.wa-line { display: grid; justify-items: start; align-items: center; }
+.wa-line > * { grid-area: 1/1; }
+.wa-line p {
+  max-width: 31ch;
+  margin: 0;
+  padding: 14px 19px;
+  position: relative;
+  background: white;
+  border-radius: 25px;
+  filter: drop-shadow(0 1px 2px #00241b35);
+  transform-origin: 0 50%;
+}
+.wa-line p::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: calc(50% - 8px);
+  width: 11px;
+  height: 16px;
+  background: white;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+.wa-dots { display: flex; gap: 4px; margin-left: 18px; visibility: hidden; }
+.wa-dots i { width: 6px; height: 6px; background: var(--wa-ink); border-radius: 50%; }
+.wa-send {
+  position: relative;
+  width: fit-content;
+  min-height: 56px;
+  padding: 10px 15px 10px 24px;
+  margin: 0 12px 12px auto;
+  border-radius: 32px;
+  gap: 14px;
+  box-shadow: 0 2px 5px #083b2f22;
+  transition: background-color .2s;
+  transform-origin: right center;
+}
+.wa-send:hover { background: #7ee8a5; }
+.wa-send svg { width: 32px; height: 32px; }
+.wa-plane, .wa-bubble { stroke-dasharray: 1; }
+.wa-bubble { stroke-dashoffset: 1; }
+.wa-qr { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 621px) and (min-height: 410px) {
+  .wa-conversation { min-height: 215px; }
+  .wa-qr {
+    display: grid;
+    grid-template-columns: 1fr 185px;
+    align-items: center;
+    visibility: hidden;
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 12px);
+    background: white;
+    color: #253b34;
+    width: 374px;
+    padding: 3px 3px 3px 21px;
+    border-radius: 16px;
+    box-shadow: 0 2px 14px #00191235;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: visibility .15s, opacity .15s, transform .15s;
+  }
+  .wa-qr strong { display: block; font-size: 16px; margin-bottom: 8px; }
+  .wa-qr::before { content: ""; position: absolute; inset: 100% 0 auto; height: 13px; }
+  .wa-qr::after {
+    content: "";
+    position: absolute;
+    top: 100%; right: 0;
+    width: 100%; height: 13px;
+    background: white;
+    clip-path: polygon(88% 0, 94% 0, 91% 78%);
+  }
+  .wa-send:is(.wa-scan,:focus-visible) .wa-qr {
+    visibility: visible; opacity: 1; transform: none; transition-delay: .28s;
+  }
+}
+@media (max-width: 620px) {
+  .whatsapp-float, .wa-chat {
+    --wa-right: max(14px, env(safe-area-inset-right));
+    --wa-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+  .whatsapp-float { width: 54px; height: 54px; }
+  .whatsapp-float svg { width: 36px; height: 36px; }
+  .wa-chat { border-radius: 22px; }
+  .wa-bar { padding: 9px 13px; }
+  .wa-conversation { padding: 19px; }
+  .wa-line p { padding: 13px 16px; }
+}
+@media (max-height: 440px) {
+  .wa-chat { --wa-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .wa-bar { padding-block: 5px; }
+  .wa-conversation { padding-block: 12px; gap: 8px; }
+  .wa-line p { padding-block: 9px; }
+  .wa-send { min-height: 44px; padding-block: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wa-chat:popover-open { animation: wa-open .3s ease-out; }
+  .wa-line { --start: .12s; }
+  .wa-line + .wa-line { --start: .92s; }
+  .wa-dots { animation: wa-typing .63s var(--start) step-end; }
+  .wa-dots i { animation: wa-dot .48s var(--start) ease-in-out 2; }
+  .wa-dots i:nth-child(2) { animation-delay: calc(var(--start) + .09s); }
+  .wa-dots i:nth-child(3) { animation-delay: calc(var(--start) + .18s); }
+  .wa-line p { animation: wa-message .3s calc(var(--start) + .63s) backwards; }
+  .wa-send { animation: wa-open .3s .1s backwards; }
+  .wa-plane { animation: wa-plane 5.8s 1; }
+  .wa-bubble { animation: wa-bubble 5.8s 1; }
+}
+@keyframes wa-open { from { opacity: 0; transform: translateY(12px) scale(.88); } }
+@keyframes wa-typing { from { visibility: visible; } to { visibility: hidden; } }
+@keyframes wa-dot { 50% { transform: translateY(-5px); } }
+@keyframes wa-message { from { opacity: 0; transform: scale(.7) translateY(8px); } }
+@keyframes wa-plane {
+  46%, 92% { stroke-dashoffset: 1; }
+  0%, 39%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes wa-bubble {
+  0%, 46%, 92%, 100% { stroke-dashoffset: 1; }
+  53%, 85% { stroke-dashoffset: 0; }
+}
 
 /* Shared footer. Keep the logo's black background blended with the page. */
 .site-footer {
